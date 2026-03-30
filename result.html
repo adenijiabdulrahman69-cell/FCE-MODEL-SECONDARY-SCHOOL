@@ -1,0 +1,152 @@
+import random
+
+# List of common Nigerian first names and surnames for teachers
+first_names = [
+    "Adebayo", "Chinedu", "Fatima", "Oluchi", "Emeka", "Aisha", "Babatunde", 
+    "Ngozi", "Ibrahim", "Chioma", "Oluwaseun", "Zainab", "Kingsley", "Blessing",
+    "Abubakar", "Patience", "Yusuf", "Grace", "Chukwudi", "Hauwa", "Suleiman",
+    "Maryam", "David", "Esther", "Ahmed", "Funke", "Joshua", "Halima"
+]
+
+last_names = [
+    "Adeleke", "Okoro", "Mohammed", "Okafor", "Eze", "Abdullahi", "Nwosu", 
+    "Ibrahim", "Ogunleye", "Chukwu", "Bello", "Umar", "Akinwale", "Onuoha",
+    "Salawu", "Ekeh", "Yakubu", "Amadi", "Sani", "Okeke", "Lawal", "Njoku"
+]
+
+subjects = [
+    "Mathematics", "English Language", "Biology", "Chemistry", "Physics",
+    "Economics", "Government", "Literature", "Agricultural Science", 
+    "Computer Science", "Civic Education", "Geography", "Yoruba", "Igbo", 
+    "Hausa", "Christian Religious Studies", "Islamic Studies", "Fine Art",
+    "Physical & Health Education", "French", "History"
+]
+
+# Generate 60 teachers
+teachers = []
+for i in range(1, 61):
+    first = random.choice(first_names)
+    last = random.choice(last_names)
+    full_name = f"{first} {last}"
+    subject = random.choice(subjects)
+    
+    # Use random placeholder images (different for each teacher)
+    image_url = f"https://picsum.photos/id/{100 + i}/300/300"
+    
+    teachers.append({
+        "id": i,
+        "name": full_name,
+        "subject": subject,
+        "image": image_url,
+        "email": f"{first.lower()}.{last.lower()}@school.edu.ng"
+    })
+
+# ==================== Generate Beautiful HTML Page ====================
+
+html_content = f"""
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Staff Portal - 60 Teachers</title>
+    <style>
+        body {{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }}
+        h1 {{
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }}
+        .container {{
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }}
+        .teacher-card {{
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }}
+        .teacher-card:hover {{
+            transform: translateY(-10px);
+        }}
+        .teacher-img {{
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }}
+        .teacher-info {{
+            padding: 20px;
+            text-align: center;
+        }}
+        .teacher-name {{
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 10px 0 5px;
+            color: #2c3e50;
+        }}
+        .subject {{
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }}
+        .email {{
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }}
+        .header {{
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏫 Staff Portal</h1>
+        <p style="font-size: 1.2rem;">60 Teachers • JSS1 – SSS3</p>
+    </div>
+
+    <div class="container">
+"""
+
+for teacher in teachers:
+    html_content += f"""
+        <div class="teacher-card">
+            <img src="{teacher['image']}" alt="{teacher['name']}" class="teacher-img">
+            <div class="teacher-info">
+                <div class="teacher-name">{teacher['name']}</div>
+                <div class="subject">{teacher['subject']} Teacher</div>
+                <div class="email">{teacher['email']}</div>
+            </div>
+        </div>
+    """
+
+html_content += """
+    </div>
+</body>
+</html>
+
+"""
+
+# Save the HTML file
+with open("teachers_portal.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("✅ Successfully created 'teachers_portal.html' with 60 teachers!")
+print("   Open the file in your browser to view the teachers with photos.")
+
+# Optional: Print first 5 teachers in console
+print("\nSample Teachers:")
+for t in teachers[:5]:
+    print(f"{t['id']:2d}. {t['name']} - {t['subject']}")
